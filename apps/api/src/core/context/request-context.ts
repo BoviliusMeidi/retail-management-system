@@ -1,5 +1,4 @@
 import { AsyncLocalStorage } from "async_hooks";
-import { DEFAULT_LANG, SupportedLang } from "@repo/shared";
 
 export interface ErrorOriginContext {
     origin: string;
@@ -9,7 +8,6 @@ export interface ErrorOriginContext {
 
 export interface RequestContextStore {
     traceId: string;
-    lang: SupportedLang;
     errorOrigin?: ErrorOriginContext;
 }
 
@@ -26,10 +24,6 @@ export class RequestContext {
 
     static getTraceId(): string {
         return this.storage.getStore()?.traceId ?? "SYSTEM";
-    }
-
-    static getLang(): SupportedLang {
-        return this.storage.getStore()?.lang ?? DEFAULT_LANG;
     }
 
     static setErrorOrigin(context: ErrorOriginContext): void {
